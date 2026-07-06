@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raphael | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            display: flex;
+            background-color: #cbdcf7; /* Matches the soft light-blue background */
+            color: #1a1a2e;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation Layout matching 1000010409.jpg */
+        nav {
+            width: 200px;
+            background-color: #4ba3e3; /* Vibrant cyan/blue sidebar */
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            z-index: 100;
+        }
+
+        nav .logo {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 3rem;
+            line-height: 1.2;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Main Content Container */
+        main {
+            margin-left: 200px;
+            width: calc(100% - 200px);
+            padding: 0 4rem;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 0;
+        }
+
+        /* Section Title Styling with underline */
+        .section-title {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 45px;
+            height: 4px;
+            background-color: #2563eb;
+            margin-top: 0.5rem;
+            border-radius: 2px;
+        }
+
+        /* Home Section - 1000010409.jpg */
+        #home {
+            flex-direction: row;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .profile-img-container {
+            width: 280px;
+            height: 280px;
+            border: 4px solid #4ade80; /* Teal/light-green border wrapper */
+            padding: 4px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            background-color: #cccccc; /* Placeholder until image is added */
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            color: #2563eb; /* Blue colored name */
+            display: block;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin: 1rem 0 2rem 0;
+            max-width: 400px;
+        }
+
+        .btn-more {
+            display: inline-block;
+            background-color: #1d4ed8;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s;
+        }
+
+        .btn-more:hover {
+            background-color: #1e40af;
+        }
+  
+    /* About Section - 1000010410.jpg */
+        #about .about-content {
+            max-width: 750px;
+            margin-top: 2rem;
+        }
+
+        #about p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Projects Section - 1000010411.jpg */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+            max-width: 900px;
+        }
+
+        .project-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 5rem 1.5rem; /* Tall padding to match the empty block style */
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section - 1000010412.jpg */
+        #contact .contact-intro {
+            font-size: 1.2rem;
+            color: #334155;
+            margin: 1.5rem 0 2.5rem 0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            font-size: 1.15rem;
+        }
+
+        .contact-item {
+            color: #0f172a;
+        }
+
+        .contact-item strong {
+            color: #0f172a;
+            display: inline-block;
+            width: 160px;
+        }
+
+        .contact-item a {
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Layout for Mobile Devices */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1.5rem;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            nav .logo {
+                margin-bottom: 0;
+            }
+
+            nav ul {
+                flex-direction: row;
+                gap: 1rem;
+            }
+
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 2rem;
+            }
+
+            section {
+                min-height: auto;
+                padding: 3rem 0;
+            }
+
+            #home {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .contact-item strong {
+                width: auto;
+                display: block;
+                margin-bottom: 0.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+    <!-- Sidebar Navigation -->
+    <nav>
+        <div class="logo">My<br>Portfolio</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Home Section -->
+        <section id="home">
+            <div class="profile-img-container">
+                <!-- Replace 'profile.jpg' with your actual image file path -->
+                <img src="profile.jpg" alt="Raphael Portrait" class="profile-img">
+            </div>
+            <div class="hero-text">
+                <h1>Hello, I'm <span>Raphael</span></h1>
+                <p>A Computer Science Student & Tech Enthusiast</p>
+                <a href="#about" class="btn-more">Learn More About Me</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>Welcome to my portfolio! I am a Computer Science student passionate about turning complex problems into clean, efficient, and interactive digital solutions. My main focus is on web development and building logical systems for the web.</p>
+                <p>I enjoy experimenting with different programming languages, understanding how algorithms optimize data, and design-thinking intuitive user interfaces. I'm always eager to learn new technologies and build projects that bridge the gap between clean code and great user experiences.</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">Project One</div>
+                <div class="project-card">Project Two</div>
+                <div class="project-card">Project Three</div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Contact Me</h2>
+            <p class="contact-intro">Want to collaborate or just have a chat? Feel free to reach out!</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Email:</strong> 
+                    <a href="mailto:raxedbaltazar@gmail.com">raxedbaltazar@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Facebook:</strong> 
+                    <a href="https://facebook.com" target="_blank">Raphael Xedrick Baltazar</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Contact Number:</strong> 
+                    <span>+63 9279926927</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Location:</strong> 
+                    <span>Enrile, Cagayan, Philippines</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
